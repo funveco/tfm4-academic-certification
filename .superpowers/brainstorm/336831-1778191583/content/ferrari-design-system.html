@@ -1,0 +1,87 @@
+<div style="margin-bottom: 30px;">
+  <h2>🏎️ Ferrari Design System — Academic Certification DApp</h2>
+  <p class="subtitle">TFM 4: Certificación Académica Digital con Blockchain | Diseño Frontend Next.js</p>
+</div>
+
+<div class="section">
+  <h3>1. Ferrari Color Palette</h3>
+  <div class="options">
+    <div class="option" data-choice="rosa" onclick="toggleSelect(this)" style="cursor:default">
+      <div class="letter" style="background:#DA291C;color:white;font-size:10px">CTA</div>
+      <div class="content"><h3>Ferrari Red #DA291C</h3><p>Rosso Corsa — Único CTA. Suscripción, botones de acción principal. Uso quirúrgico.</p></div>
+    </div>
+    <div class="option" data-choice="nero" onclick="toggleSelect(this)" style="cursor:default">
+      <div class="letter" style="background:#000000;color:white;font-size:10px">H</div>
+      <div class="content"><h3>Absolute Black #000000</h3><p>Hero sections, fondos cinematográficos. El vacío que hace flotar el emblema.</p></div>
+    </div>
+    <div class="option" data-choice="bianco" onclick="toggleSelect(this)" style="cursor:default">
+      <div class="letter" style="background:#FFFFFF;color:#000;border:1px solid #ccc;font-size:10px">E</div>
+      <div class="content"><h3>Pure White #FFFFFF</h3><p>Secciones editoriales, paneles de contenido, fondo de tarjetas.</p></div>
+    </div>
+    <div class="option" data-choice="grigio" onclick="toggleSelect(this)" style="cursor:default">
+      <div class="letter" style="background:#303030;color:white;font-size:10px">F</div>
+      <div class="content"><h3>Dark Surface #303030</h3><p>Footer, secciones oscuras secundarias. Profundidad sin sombra.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>2. Typography System</h3>
+  <div style="background:#000;color:white;padding:30px;border-radius:2px;margin-bottom:16px">
+    <p style="font-family:'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:26px;margin:0 0 8px 0">FerrariSans 500 — Section Title (26px)</p>
+    <p style="font-family:'Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:16px;margin:0 0 8px 0">FerrariSans 500 — UI Heading / Nav (16px)</p>
+    <p style="font-family:'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:0;color:#8F8F8F">BODY-FONT UPPERCASE — LABEL (12px / 1px letter-spacing)</p>
+  </div>
+</div>
+
+<div class="section">
+  <h3>3. Page Architecture — 5 Pages</h3>
+  <div class="cards">
+    <div class="card" style="cursor:default">
+      <div class="card-body">
+        <h3>/ — Landing</h3>
+        <p>Emblema centrado sobre fondo negro absoluto. MetaMask. Transición → dashboard por rol.</p>
+        <span class="label">Fondo negro inmersivo</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:default">
+      <div class="card-body">
+        <h3>/dashboard</h3>
+        <p>Panel según rol: university | validator | client. Estadísticas, acciones rápidas, chiaroscuro.</p>
+        <span class="label">Blanco editorial + negro</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:default">
+      <div class="card-body">
+        <h3>/issuer</h3>
+        <p>Emisión de certificados. Drag & drop JSON-LD o formulario. Botón "Pagar emisión" x402.</p>
+        <span class="label">Drag & drop + formulario</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:default">
+      <div class="card-body">
+        <h3>/verify</h3>
+        <p>Verificador web. Arrastrar JSON o ingresar hash SHA-256. Resultado: ✅ ❌ ⚠️.</p>
+        <span class="label">Validación descentralizada</span>
+      </div>
+    </div>
+    <div class="card" style="cursor:default">
+      <div class="card-body">
+        <h3>/student/:address</h3>
+        <p>Portfolio de certificados con QR. Fondo negro con tarjetas blancas. Grid de diplomas.</p>
+        <span class="label">QR + grid de credenciales</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>4. Layout Chiaroscuro Rhythm</h3>
+  <div style="display:flex;flex-direction:column;gap:4px">
+    <div style="background:#000;height:40px;border-radius:2px;display:flex;align-items:center;padding:0 16px"><span style="color:#8F8F8F;font-size:11px;letter-spacing:1px;text-transform:uppercase">DARK — HERO / INMERSIÓN</span></div>
+    <div style="background:#fff;height:60px;border-radius:2px;border:1px solid #eee;display:flex;align-items:center;padding:0 16px"><span style="color:#181818;font-size:11px;letter-spacing:1px;text-transform:uppercase">WHITE — EDITORIAL / CONTENIDO</span></div>
+    <div style="background:#000;height:40px;border-radius:2px;display:flex;align-items:center;padding:0 16px"><span style="color:#8F8F8F;font-size:11px;letter-spacing:1px;text-transform:uppercase">DARK — INMERSIÓN</span></div>
+    <div style="background:#fff;height:60px;border-radius:2px;border:1px solid #eee;display:flex;align-items:center;padding:0 16px"><span style="color:#181818;font-size:11px;letter-spacing:1px;text-transform:uppercase">WHITE — EDITORIAL</span></div>
+  </div>
+  <p style="color:#8F8F8F;font-size:12px;margin-top:8px">Cada sección es una viñeta: oscuridad → luz → oscuridad → luz. Como pasar páginas de una revista.</p>
+</div>

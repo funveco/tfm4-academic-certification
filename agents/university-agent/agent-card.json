@@ -1,0 +1,57 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "University Agent - Academic Credential Issuer (TFM4)",
+  "description": "Universidad/Institución emisora de certificados académicos (diplomas, títulos, badges). Ejecuta issueCertificate() en TFM4 smart contract, ancla hash SHA-256 en Anvil local (Chain ID 31337). Soporta JSON-LD, firma digital y revocación. Integra x402 para cobrar tasas de emisión y ERC-8004 para reputación on-chain.",
+  "image": "https://example.com/agentimage.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://university.edu/issue"
+    },
+    {
+      "name": "A2A",
+      "endpoint": "https://university.edu/.well-known/agent-card.json",
+      "version": "0.3.0"
+    },
+    {
+      "name": "MCP",
+      "endpoint": "https://mcp.university.edu/",
+      "version": "2025-06-18",
+      "skills": ["issueCertificate", "batchIssueCertificates", "revokeCertificate"]
+    },
+    {
+      "name": "OASF",
+      "endpoint": "ipfs://QmAcademicCerts",
+      "version": "0.8",
+      "skills": ["diploma", "course_certificate", "badge"],
+      "domains": ["academic", "higher_education"]
+    },
+    {
+      "name": "ENS",
+      "endpoint": "university.eth",
+      "version": "v1"
+    },
+    {
+      "name": "DID",
+      "endpoint": "did:ethr:0xUniversityAddress",
+      "version": "v1"
+    },
+    {
+      "name": "email",
+      "endpoint": "certs@university.edu"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 22,
+      "agentRegistry": "eip155:31337:0x742d35Cc6634C0532925a3b844Bc9e7595f0bEb0"
+    }
+  ],
+  "supportedTrust": [
+    "reputation",
+    "crypto-economic",
+    "tee-attestation"
+  ]
+}
