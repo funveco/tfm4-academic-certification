@@ -6,6 +6,11 @@ Stack: Solidity · Foundry · Express · TypeScript · Next.js · SQLite · ERC-
 
 ---
 
+## link de video: 
+
+https://www.linkedin.com/posts/ing-javier_blockchain-web3-solidity-ugcPost-7462940591098630147-52an?utm_source=share&utm_medium=member_desktop&rcm=ACoAABQYxAwBRbCEFKWhJnceUJMM1VqJ1bbakEk
+
+
 ## Prerequisites
 
 - **Node.js** 18+ and npm
