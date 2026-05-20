@@ -75,11 +75,20 @@ router.post(
       const receipt = await tx.wait();
 
       let certificateId: bigint = 1n;
-      if (receipt && receipt.logs && receipt.logs.length > 0) {
-        const event = receipt.logs.find((log: any) => log.fragment && log.fragment.name === 'CertificateIssued');
-        if (event && event.args && event.args[0]) {
-          certificateId = event.args[0];
+      try {
+        const iface = contract.interface;
+        for (const log of receipt.logs) {
+          try {
+            const parsed = iface.parseLog(log);
+            if (parsed?.name === 'CertificateIssued') {
+              certificateId = parsed.args.certificateId || parsed.args[0];
+              break;
+            }
+          } catch {}
         }
+      } catch {}
+      if (certificateId === 1n) {
+        certificateId = await contract.hashToCertificateId(certificateHash);
       }
 
       const db = getDb();
@@ -139,6 +148,25 @@ router.get(
       });
     } catch (err) {
       console.error('Verify error:', err);
+      res.status(500).json({ error: getErrorMessage(err) });
+    }
+  }
+);
+
+router.get(
+  '/recipient/:address',
+  async (req: Request, res: Response) => {
+    try {
+      const { address } = req.params;
+      if (!isValidAddress(address)) {
+        return res.status(400).json({ error: "Invalid address" });
+      }
+      const db = getDb();
+      const certs = db.prepare(
+        "SELECT * FROM certificates WHERE recipient_address = ? ORDER BY issued_date DESC"
+      ).all(address);
+      res.json(certs);
+    } catch (err) {
       res.status(500).json({ error: getErrorMessage(err) });
     }
   }

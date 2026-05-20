@@ -113,11 +113,20 @@ router.post("/issue-certificate", async (req: Request, res: Response) => {
     const receipt = await tx.wait();
 
     let certificateId: bigint = 1n;
-    if (receipt && receipt.logs && receipt.logs.length > 0) {
-      const event = receipt.logs.find((log: any) => log.fragment && log.fragment.name === 'CertificateIssued');
-      if (event && event.args && event.args[0]) {
-        certificateId = event.args[0];
+    try {
+      const iface = contract.interface;
+      for (const log of receipt.logs) {
+        try {
+          const parsed = iface.parseLog(log);
+          if (parsed?.name === 'CertificateIssued') {
+            certificateId = parsed.args.certificateId || parsed.args[0];
+            break;
+          }
+        } catch {}
       }
+    } catch {}
+    if (certificateId === 1n) {
+      certificateId = await contract.hashToCertificateId(certificateHash);
     }
 
     const db = getDb();

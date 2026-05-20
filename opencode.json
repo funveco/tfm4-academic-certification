@@ -1,21 +1,26 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "plugin": ["superpowers@git+https://github.com/obra/superpowers.git"],
-  "mcpServers": {
-    "gitnexus": {
-      "description": "Code intelligence — query execution flows, impact analysis, rename refactoring, change detection",
-      "command": "npx",
-      "args": ["-y", "gitnexus@latest", "mcp"]
-    },
+  "mcp": {
     "academic-certification": {
-      "command": "node",
-      "args": ["mcp-servers/academic-certification/dist/index.js"],
-      "env": {
+      "type": "local",
+      "command": ["node", "/home/jav/apps/pry-f-eth/mcp-servers/academic-certification/dist/index.js"],
+      "enabled": true,
+      "environment": {
         "RPC_URL": "http://localhost:8545",
         "CHAIN_ID": "31337",
+        "CONTRACT_ADDRESS": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+        "MOCK_USDC_ADDRESS": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+        "PRIVATE_KEY_ISSUER": "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
         "X402_ENABLED": "true",
-        "X402_PRICE_ISSUE_WEI": "1000000000000000"
+        "X402_TOKEN_ADDRESS": "0x948B3c65b89DF0B4894ABE91E6D02FE579834F8F",
+        "MCP_WALLET_ADDRESS": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8"
       }
+    },
+    "gitnexus": {
+      "type": "local",
+      "command": ["node", "/home/jav/tools/gitnexus/gitnexus/dist/cli/index.js", "mcp"]
     }
   }
 }
+

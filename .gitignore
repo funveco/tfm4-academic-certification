@@ -3,5 +3,31 @@ dist/
 out/
 cache/
 **/.env
+**/.env.*.local
 *.log
 .gitnexus
+
+# Local docs & instructions
+GitNexus-UI.md
+indicaciones.md
+info.md
+INSTRUCTION.md
+opencode-GitNexus.md
+
+# Local deployment artifacts
+.deployed-addresses
+mcp-servers/
+
+# Personal agents (ERC-8004 configs)
+agents/
+
+# OS artifacts
+.DS_Store
+
+# Build artifacts
+coverage/
+*.tsbuildinfo
+.next/
+
+# SQLite databases
+data/

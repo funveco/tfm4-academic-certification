@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'FerrariSans';
+  src: local('Arial');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'Body-Font';
+  src: local('Arial');
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
